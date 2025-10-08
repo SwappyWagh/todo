@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To Do App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My To Do App</h1>
+        </header>
+        
+        <div class="add-task-section">
+            <input type="text" id="new-task-input" placeholder="Add a new task..." maxlength="200">
+            <button id="add-task-btn">
+                <i class="fas fa-plus"></i>
+                Add Task
+            </button>
+        </div>
+        
+        <div class="tasks-container" id="tasks-container">
+            <!-- Tasks will be dynamically generated here -->
+        </div>
+        
+        <div class="empty-state" id="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <p>No tasks yet. Add your first task above!</p>
+        </div>
+        
+        <!-- Settings Panel -->
+        <div class="settings-overlay" id="settings-overlay">
+            <div class="settings-panel">
+                <div class="settings-header">
+                    <h2><i class="fas fa-cog"></i> AI Settings</h2>
+                    <button class="close-settings-btn" id="close-settings-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-group">
+                        <label for="ai-endpoint">Azure AI Endpoint</label>
+                        <input type="url" id="ai-endpoint" placeholder="https://your-project.inference.ai.azure.com" required>
+                        <small>Examples:<br>
+                        • Azure AI Foundry: https://your-project.inference.ai.azure.com<br>
+                        • Azure OpenAI: https://your-resource.openai.azure.com<br>
+                        • Models Inference: https://models.ai.azure.com</small>
+                    </div>
+                    <div class="setting-group">
+                        <label for="ai-api-key">API Key</label>
+                        <input type="password" id="ai-api-key" placeholder="Enter your API key" required>
+                        <small>Your Azure AI Foundry API key</small>
+                    </div>
+                    <div class="setting-group">
+                        <label for="ai-model">Model Name</label>
+                        <input type="text" id="ai-model" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+                        <small>The model deployment name to use</small>
+                    </div>
+                    <div class="settings-actions">
+                        <button class="test-connection-btn" id="test-connection-btn">
+                            <i class="fas fa-plug"></i>
+                            Test Connection
+                        </button>
+                        <button class="save-settings-btn" id="save-settings-btn">
+                            <i class="fas fa-save"></i>
+                            Save Settings
+                        </button>
+                    </div>
+                    <div class="connection-status" id="connection-status"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Button -->
+        <button class="settings-btn" id="settings-btn" title="AI Settings">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
